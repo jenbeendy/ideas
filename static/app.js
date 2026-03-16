@@ -14,7 +14,7 @@ export function renderIdeas(ideas) {
   ideas.forEach(idea => {
     const li = document.createElement('li');
     li.className = 'idea-card' + (idea.date === today ? ' today' : '');
-    li.innerHTML = `<div class="idea-date">${idea.date}</div><div class="idea-content">${escHtml(idea.content)}</div>`;
+    li.innerHTML = `<div class="idea-date">${fmtDate(idea.date)}</div><div class="idea-content">${escHtml(idea.content)}</div>`;
     list.appendChild(li);
   });
 
@@ -39,7 +39,7 @@ export async function loadMore() {
 export async function initTodayForm() {
   today = new Date().toISOString().slice(0, 10);
   const label = document.getElementById('today-label');
-  if (label) label.textContent = today;
+  if (label) label.textContent = fmtDate(today);
 
   const ta = document.getElementById('today-input');
   const btn = document.getElementById('today-save');
@@ -79,6 +79,11 @@ export async function initTodayForm() {
       btn.disabled = false;
     }
   });
+}
+
+function fmtDate(iso) {
+  const [y, m, d] = iso.split('-');
+  return `${d}.${m}.${y}`;
 }
 
 function escHtml(s) {
