@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Ideas</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header><h1>Day Ideas</h1></header>
+
+    <div class="form-card">
+      <h2>Today — <span id="today-label"></span></h2>
+      <textarea id="today-input" placeholder="What's your idea for today?"></textarea>
+      <button id="today-save">Save</button>
+    </div>
+
+    <ul id="ideas-list"></ul>
+    <p id="empty-state" hidden>No ideas yet</p>
+    <div id="sentinel"></div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

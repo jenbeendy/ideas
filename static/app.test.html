@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>App Tests – QUnit</title>
+  <link rel="stylesheet" href="https://code.jquery.com/qunit/qunit-2.21.0.css">
+</head>
+<body>
+  <div id="qunit"></div>
+  <div id="qunit-fixture">
+    <ul id="ideas-list"></ul>
+    <p id="empty-state"></p>
+    <textarea id="today-input"></textarea>
+    <button id="today-save"></button>
+    <span id="today-label"></span>
+  </div>
+
+  <script src="https://code.jquery.com/qunit/qunit-2.21.0.js"></script>
+  <script type="module">
+    // Re-import app module; note: module-level auto-init guard won't fire
+    // because #ideas-list exists — we need to reset state between tests.
+    // We re-import fresh per test by using dynamic import with cache-busting.
+    // Simpler: inline the functions under test directly from the module.
+
+    import { renderIdeas, loadMore, initTodayForm, resetState } from '/app.js';
+
+    // ── shared fixture reset ──────────────────────────────────────────────────
+    function resetFixture() {
+      resetState();
+      document.getElementById('ideas-list').innerHTML = '';
+      document.getElementById('empty-state').hidden = false;
+      document.getElementById('today-input').value = '';
+    }
+
+    // ── mock fetch helper ────────────────────────────────────────────────────
+    function mockFetch(responses) {
+      let i = 0;
+      window.fetch = () => {
+        const r = responses[i++] || { ok: true, json: async () => ({}) };
+        return Promise.resolve({
+          ok: r.ok !== false,
+          json: r.json || (async () => r.data),
+        });
+      };
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+
+    QUnit.module('renderIdeas', hooks => {
+      hooks.beforeEach(resetFixture);
+
+      QUnit.test('appends cards to DOM', assert => {
+        renderIdeas([
+          { date: '2026-03-15', content: 'idea one' },
+          { date: '2026-03-16', content: 'idea two' },
+        ]);
+        const cards = document.querySelectorAll('.idea-card');
+        assert.equal(cards.length, 2, 'two cards');
+        assert.ok(cards[0].textContent.includes('idea one'));
+        assert.ok(cards[1].textContent.includes('idea two'));
+      });
+
+      QUnit.test('hides empty-state when ideas present', assert => {
+        renderIdeas([{ date: '2026-03-15', content: 'x' }]);
+        assert.true(document.getElementById('empty-state').hidden);
+      });
+    });
+
+    QUnit.module('loadMore', hooks => {
+      hooks.beforeEach(resetFixture);
+
+      QUnit.test('appends fetched ideas', async assert => {
+        mockFetch([{
+          data: { ideas: [{ date: '2026-03-10', content: 'fetched' }], total: 1, offset: 0, limit: 20 },
+        }]);
+        await loadMore();
+        assert.equal(document.querySelectorAll('.idea-card').length, 1);
+      });
+
+      QUnit.test('exhausted flag prevents second fetch', async assert => {
+        let calls = 0;
+        window.fetch = () => { calls++; return Promise.resolve({ ok: true, json: async () => ({ ideas: [], total: 0, offset: 0, limit: 20 }) }); };
+        await loadMore();
+        await loadMore(); // should be no-op
+        assert.equal(calls, 1, 'fetch called once');
+      });
+    });
+
+    QUnit.module('initTodayForm', hooks => {
+      hooks.beforeEach(resetFixture);
+
+      QUnit.test('pre-fills textarea from GET response', async assert => {
+        mockFetch([{ data: { date: '2026-03-16', content: 'pre-filled idea', id: 1, created_at: '' } }]);
+        await initTodayForm();
+        assert.equal(document.getElementById('today-input').value, 'pre-filled idea');
+      });
+    });
+  </script>
+</body>
+</html>
