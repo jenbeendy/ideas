@@ -2,9 +2,9 @@
 
 body {
   font-family: system-ui, sans-serif;
-  background: linear-gradient(160deg, #99E1D9 0%, #e8f9f7 60%, #fff 100%);
+  background: radial-gradient(ellipse at 50% 30%, #7ecec7 0%, #4e9da1 60%, #2e7a80 100%);
   min-height: 100vh;
-  color: #1a1a1a;
+  color: #32292F;
 }
 
 #app {
@@ -18,14 +18,14 @@ header h1 {
   font-weight: 700;
   letter-spacing: -0.5px;
   margin-bottom: 1.5rem;
-  color: #1a1a1a;
+  color: #32292F;
 }
 
 /* Form */
 .form-card {
-  background: #fff;
+  background: #F0F7F4;
   border-radius: 6px;
-  box-shadow: 0 1px 6px rgba(0,0,0,.08);
+  box-shadow: 0 1px 6px rgba(0,0,0,.15);
   padding: 1.25rem;
   margin-bottom: 2rem;
 }
@@ -34,38 +34,40 @@ header h1 {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
-  color: #444;
+  color: #32292F;
 }
 
 textarea {
   width: 100%;
   min-height: 90px;
   padding: 0.6rem 0.75rem;
-  border: 1.5px solid #99E1D9;
+  border: 1.5px solid #4e9da1;
   border-radius: 3px;
   font-size: 0.95rem;
   font-family: inherit;
   resize: vertical;
   outline: none;
+  background: #F0F7F4;
+  color: #32292F;
   transition: border-color .15s;
 }
 
-textarea:focus { border-color: #5cc8bc; }
+textarea:focus { border-color: #32292F; }
 
 button {
   margin-top: 0.6rem;
   padding: 0.5rem 1.2rem;
-  background: #99E1D9;
-  color: #1a1a1a;
+  background: #F0F7F4;
+  color: #32292F;
   font-weight: 600;
   font-size: 0.9rem;
-  border: 1.5px solid #99E1D9;
+  border: 1.5px solid #4e9da1;
   border-radius: 3px;
   cursor: pointer;
   transition: background .15s;
 }
 
-button:hover { background: #7dd4cb; border-color: #7dd4cb; }
+button:hover { background: #d8ede7; border-color: #32292F; }
 
 /* Ideas list */
 #ideas-list {
@@ -73,36 +75,39 @@ button:hover { background: #7dd4cb; border-color: #7dd4cb; }
 }
 
 .idea-card {
-  background: #fff;
+  background: #F0F7F4;
   border-radius: 6px;
-  box-shadow: 0 1px 5px rgba(0,0,0,.07);
+  box-shadow: 0 1px 5px rgba(0,0,0,.12);
   padding: 1rem 1.1rem;
   margin-bottom: 0.85rem;
   border-left: 3px solid transparent;
 }
 
-.idea-card.today { border-left-color: #99E1D9; }
+.idea-card.today { border-left-color: #32292F; }
 
 .idea-date {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #888;
+  color: #32292F;
   text-transform: uppercase;
   letter-spacing: .4px;
   margin-bottom: 0.4rem;
+  opacity: 0.7;
 }
 
 .idea-content {
   font-size: 0.95rem;
   line-height: 1.55;
   white-space: pre-wrap;
+  color: #32292F;
 }
 
 #empty-state {
   text-align: center;
-  color: #999;
+  color: #32292F;
   margin-top: 2rem;
   font-size: 0.95rem;
+  opacity: 0.7;
 }
 
 #sentinel { height: 1px; }
